@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <assert.h>
 
 typedef struct{
     size_t rows;
@@ -12,3 +13,5 @@ void mat_free(Matrix *to_free);
 double mat_get(Matrix *mat, size_t row, size_t col);
 void mat_set(Matrix *mat, size_t row, size_t col, double to_set);
 void mat_print(Matrix *to_print);
+void mat_add(Matrix *out, Matrix *a, Matrix *b);
+void mat_mult(Matrix *out, Matrix *a, Matrix *b);
