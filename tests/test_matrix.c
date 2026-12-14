@@ -1,5 +1,9 @@
 #include "matrix.h"
 
+double carre(double x){
+    return x * x;
+}
+
 int main(){
     //Créer
     Matrix *m = mat_create(2, 3);
@@ -73,4 +77,28 @@ int main(){
 
     mat_mult(mult, a, b);
     mat_print(mult);
+    mat_free(mult);
+    mat_free(a);
+    mat_free(b);
+
+    //Application de fonction
+    Matrix *apply = mat_create(2, 3);
+    Matrix *matrix = mat_create(2, 3);
+
+    val = 0;
+    for (size_t i = 0; i < matrix->rows; i++)
+    {
+        for (size_t j = 0; j < matrix->columns; j++)
+        {
+            mat_set(matrix, i, j, val);
+            val++;
+        }
+    }
+
+    mat_apply(apply, matrix, carre);
+    mat_print(apply);
+    mat_free(apply);
+    mat_free(matrix);
+
+    return 0;
 }

@@ -15,3 +15,4 @@ void mat_set(Matrix *mat, size_t row, size_t col, double to_set);
 void mat_print(Matrix *to_print);
 void mat_add(Matrix *out, Matrix *a, Matrix *b);
 void mat_mult(Matrix *out, Matrix *a, Matrix *b);
+void mat_apply(Matrix *out, Matrix *matrix, double (*f)(double));

@@ -6,7 +6,7 @@ Matrix *mat_create(size_t rows, size_t cols){
         return NULL;
     }
 
-    new->data = calloc(rows*cols, sizeof(long));
+    new->data = calloc(rows*cols, sizeof(double));
     if (!new->data){
         free(new);
         return NULL;
@@ -71,3 +71,16 @@ void mat_mult(Matrix *out, Matrix *a, Matrix *b){
         } 
     }
 }
+
+void mat_apply(Matrix *out, Matrix *matrix, double (*f)(double)){
+    //Vérification que les deux matrices font la même taille
+    assert(out->rows == matrix->rows && out->columns == matrix->columns);
+
+    for (size_t i = 0; i < matrix->rows; i++){
+        for (size_t j = 0; j < matrix->columns; j++){
+            //out[i][j] = f(matrix[i][j])
+            mat_set(out, i, j, f(mat_get(matrix, i, j)));
+        } 
+    }
+}
+

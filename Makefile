@@ -1,12 +1,19 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -Werror -std=c99 -Iinclude -g
 LDFLAGS = -lm
-TESTS = tests/test_matrix.c
-SRC = src/matrix.c
+SRC = src/matrix.c src/activation.c
 
-test: $(SRC) $(TESTS)
-	$(CC) $(CFLAGS) $^ -o test_matrix $(LDFLAGS)
+test: test_matrix test_activation
 	./test_matrix
+	./test_activation
+
+test_matrix: tests/test_matrix.c $(SRC)
+	$(CC) $(CFLAGS) $^ -o $@ $(LDFLAGS)
+
+test_activation: tests/test_activation.c $(SRC)
+	$(CC) $(CFLAGS) $^ -o $@ $(LDFLAGS)
 
 clean:
-	rm -f *.o test_matrix
+	rm -f test_matrix test_activation
+
+.PHONY: test clean
