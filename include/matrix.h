@@ -1,6 +1,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <assert.h>
+#include <math.h>
+
+#define PI 3.14159265358979323846
 
 typedef struct{
     size_t rows;
@@ -16,3 +19,5 @@ void mat_print(Matrix *to_print);
 void mat_add(Matrix *out, Matrix *a, Matrix *b);
 void mat_mult(Matrix *out, Matrix *a, Matrix *b);
 void mat_apply(Matrix *out, Matrix *matrix, double (*f)(double));
+double rand_normal();
+void mat_randomize(Matrix *to_randomize, double std);

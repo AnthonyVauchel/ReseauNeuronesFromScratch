@@ -84,3 +84,16 @@ void mat_apply(Matrix *out, Matrix *matrix, double (*f)(double)){
     }
 }
 
+double rand_normal(){
+    double u1 = (rand() + 1.0) / (RAND_MAX + 1.0);
+    double u2 = (rand() + 1.0) / (RAND_MAX + 1.0);
+    return sqrt(-2 * log(u1)) * cos(2 * PI * u2);
+}
+
+void mat_randomize(Matrix *to_randomize, double std){
+    for (size_t i = 0; i < to_randomize->rows; i++){
+        for (size_t j = 0; j < to_randomize->columns; j++){
+            mat_set(to_randomize, i, j, rand_normal() * std);
+        } 
+    }
+}

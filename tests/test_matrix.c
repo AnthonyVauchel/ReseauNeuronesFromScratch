@@ -100,5 +100,12 @@ int main(){
     mat_free(apply);
     mat_free(matrix);
 
+    //Random
+    Matrix *random = mat_create(5, 5);
+    mat_randomize(random, 2);
+
+    mat_print(random);
+    mat_free(random);
+    
     return 0;
 }
