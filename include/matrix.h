@@ -1,3 +1,6 @@
+#ifndef MATRIX_H
+#define MATRIX_H
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <assert.h>
@@ -21,3 +24,5 @@ void mat_mult(Matrix *out, Matrix *a, Matrix *b);
 void mat_apply(Matrix *out, Matrix *matrix, double (*f)(double));
 double rand_normal();
 void mat_randomize(Matrix *to_randomize, double std);
+
+#endif
