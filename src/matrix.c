@@ -55,6 +55,19 @@ void mat_add(Matrix *out, Matrix *a, Matrix *b){
     }
 }
 
+void mat_sub(Matrix *out, Matrix *a, Matrix *b){
+    //Vérifications que les 3 matrices font la même taille
+    assert(a->rows == b->rows && a->columns == b->columns);
+    assert(out->rows == a->rows && out->columns == a->columns);
+
+    for (size_t i = 0; i < a->rows; i++){
+        for (size_t j = 0; j < a->columns; j++){
+            //out[i][j] = a[i][j] - b[i][j]
+            mat_set(out, i, j, mat_get(a, i, j) - mat_get(b, i, j));
+        } 
+    }
+}
+
 void mat_mult(Matrix *out, Matrix *a, Matrix *b){
     //Vérifications que les matrices aient les bonnes tailles
     assert(a->columns == b->rows);
@@ -68,6 +81,31 @@ void mat_mult(Matrix *out, Matrix *a, Matrix *b){
                 sum += mat_get(a, i, k) * mat_get(b, k, j);
             }
             mat_set(out, i, j, sum);
+        } 
+    }
+}
+
+void mat_hadamard_mult(Matrix *out, Matrix *a, Matrix *b){
+    //Vérifications que les 3 matrices font la même taille
+    assert(a->rows == b->rows && a->columns == b->columns);
+    assert(out->rows == a->rows && out->columns == a->columns);
+
+    for (size_t i = 0; i < a->rows; i++){
+        for (size_t j = 0; j < a->columns; j++){
+            //out[i][j] = a[i][j] * b[i][j]
+            mat_set(out, i, j, mat_get(a, i, j) * mat_get(b, i, j));
+        } 
+    }
+}
+
+void mat_scale(Matrix *out, Matrix *a, double value){
+    //Vérifications que les 2 matrices font la même taille
+    assert(out->rows == a->rows && out->columns == a->columns);
+
+    for (size_t i = 0; i < a->rows; i++){
+        for (size_t j = 0; j < a->columns; j++){
+            //out[i][j] = a[i][j] * value
+            mat_set(out, i, j, mat_get(a, i, j) * value);
         } 
     }
 }
@@ -94,6 +132,15 @@ void mat_randomize(Matrix *to_randomize, double std){
     for (size_t i = 0; i < to_randomize->rows; i++){
         for (size_t j = 0; j < to_randomize->columns; j++){
             mat_set(to_randomize, i, j, rand_normal() * std);
+        } 
+    }
+}
+
+void mat_transpose(Matrix *out, Matrix *m){
+    for (size_t i = 0; i < m->rows; i++){   
+        for (size_t j = 0; j < m->columns; j++){
+            //out[j][i] = m[i][j]
+            mat_set(out, j, i, mat_get(m, i, j));
         } 
     }
 }

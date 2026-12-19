@@ -106,6 +106,49 @@ int main(){
 
     mat_print(random);
     mat_free(random);
+
+    //Hadamard et scale
+    Matrix *h = mat_create(2, 2);
+    Matrix *ha = mat_create(2, 2);
+    Matrix *hb = mat_create(2, 2);
+    for (size_t k = 0; k < 4; k++){
+        ha->data[k] = k + 1;
+        hb->data[k] = k + 5;
+    }
+    printf("Multiplication hadamard\n");
+    mat_hadamard_mult(h, ha, hb);
+    mat_print(h);
+
+    printf("Multiplication par une valeur\n");
+    mat_scale(h, ha, 2);
+    mat_print(h);
+
+    mat_free(h);
+    mat_free(ha);
+    mat_free(hb);
+
+    //Transpose
+    Matrix *t = mat_create(2, 3);
+    Matrix *transpose = mat_create(3, 2);
+
+    val = 0;
+    for (size_t i = 0; i < t->rows; i++)
+    {
+        for (size_t j = 0; j < t->columns; j++)
+        {
+            mat_set(t, i, j, val);
+            val++;
+        }
+    }
+
+    printf("Transposée\n");
+    mat_transpose(transpose, t);
+    mat_print(transpose);
+    assert(mat_get(transpose, 0, 1) == 3);
+    assert(mat_get(transpose, 2, 0) == 2);
+    mat_free(t);
+    mat_free(transpose);
+
     
     return 0;
 }
