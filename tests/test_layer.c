@@ -23,5 +23,27 @@ int main(){
 
     mat_free(x);
     layer_free(l);
+
+    Layer *n = layer_create(1, 1, sigmoid, sigmoid_prime);
+    mat_set(n->weights, 0, 0, 0.5);
+
+    Matrix *input = mat_create(1, 1);
+    mat_set(input, 0, 0, 1);
+
+    layer_forward(n, input);
+
+    Matrix *delta = mat_create(1, 1);
+    mat_set(delta, 0, 0, mat_get(n->output, 0, 0) - 1);
+
+    Matrix *errors = layer_backward(n, input, delta, 1.0);
+    mat_print(n->weights);
+    mat_print(n->bias);
+    mat_print(errors);
+
+    mat_free(input);
+    mat_free(delta);
+    mat_free(errors);
+    layer_free(n);
+
     return 0;
 }
