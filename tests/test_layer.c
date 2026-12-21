@@ -24,6 +24,7 @@ int main(){
     mat_free(x);
     layer_free(l);
 
+    //Backward
     Layer *n = layer_create(1, 1, sigmoid, sigmoid_prime);
     mat_set(n->weights, 0, 0, 0.5);
 
