@@ -1,7 +1,7 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -Werror -std=c99 -Iinclude -g
 LDFLAGS = -lm
-SRC = src/matrix.c src/activation.c src/layer.c src/loss.c
+SRC = src/matrix.c src/activation.c src/layer.c src/loss.c src/network.c
 
 main: src/main.c $(SRC)
 	$(CC) $(CFLAGS) $^ -o $@ $(LDFLAGS)
