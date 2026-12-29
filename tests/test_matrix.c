@@ -149,6 +149,16 @@ int main(){
     mat_free(t);
     mat_free(transpose);
 
+    //Softmax
+    Matrix *soft_in = mat_create(3, 1);
+    Matrix *soft_out = mat_create(3, 1);
+    mat_set(soft_in, 0, 0, 1);
+    mat_set(soft_in, 1, 0, 2);
+    mat_set(soft_in, 2, 0, 3);
+
+    printf("Softmax\n");
+    mat_softmax(soft_out, soft_in);
+    mat_print(soft_out); //Doit donner : 0.090031, 0.244728, 0.665241
     
     return 0;
 }

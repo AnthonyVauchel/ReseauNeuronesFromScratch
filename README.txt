@@ -4,3 +4,4 @@ https://medium.com/data-science/understanding-binary-cross-entropy-log-loss-a-vi
 https://www.youtube.com/watch?v=Ilg3gGewQ5U
 https://www.geeksforgeeks.org/machine-learning/backpropagation-in-neural-network/
 https://github.com/sunsided/mnist
+https://apxml.com/courses/how-to-build-a-large-language-model/chapter-12-initialization-techniques-deep-networks/kaiming-he-initialization

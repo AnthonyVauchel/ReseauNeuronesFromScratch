@@ -28,5 +28,6 @@ void mat_apply(Matrix *out, Matrix *matrix, double (*f)(double));
 double rand_normal();
 void mat_randomize(Matrix *to_randomize, double std);
 void mat_transpose(Matrix *out, Matrix *m);
+void mat_softmax(Matrix *out, Matrix *in);
 
 #endif

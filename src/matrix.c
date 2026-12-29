@@ -144,3 +144,42 @@ void mat_transpose(Matrix *out, Matrix *m){
         } 
     }
 }
+
+void mat_softmax(Matrix *out, Matrix *in){
+    //Vérifications que les 2 matrices font la même taille
+    assert(out->rows == in->rows && out->columns == in->columns);
+
+    //On trouve la valeur max de in
+    double max = mat_get(in, 0, 0);
+    double current;
+    for (size_t i = 0; i < in->rows; i++){
+        for (size_t j = 1; j < in->columns; j++){
+            current = mat_get(in, i, j);
+            if (current > max){
+                max = current;
+            }
+        }
+    }
+
+    //out[i][j] = exp(in[i][j] - max)
+    for (size_t i = 0; i < out->rows; i++){
+        for (size_t j = 0; j < out->columns; j++){
+            mat_set(out, i, j, exp(mat_get(in, i, j) - max));
+        }
+    }
+
+    //Calcul de la somme de l'ensemble des valeurs de out
+    double sum = 0;
+    for (size_t i = 0; i < out->rows; i++){
+        for (size_t j = 0; j < out->columns; j++){
+            sum += mat_get(out, i, j);
+        }
+    }
+
+    //out[i][j] = out[i][j] / sum
+    for (size_t i = 0; i < out->rows; i++){
+        for (size_t j = 0; j < out->columns; j++){
+            mat_set(out, i, j, mat_get(out, i, j) / sum);
+        }
+    }
+}
