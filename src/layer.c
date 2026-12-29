@@ -1,4 +1,5 @@
 #include "layer.h"
+#include "activation.h"
 
 Layer *layer_create(size_t inputs_count, size_t neurons_count, double (*activation)(double), double(*activation_prime)(double)){
     Layer *layer = calloc(1, sizeof(Layer));
@@ -16,9 +17,14 @@ Layer *layer_create(size_t inputs_count, size_t neurons_count, double (*activati
     layer->activation = activation;
     layer->activation_prime = activation_prime;
 
-    //Initialisation de Glorot
-    mat_randomize(layer->weights, sqrt(1.0 / inputs_count));
-
+    if (activation == relu){
+        //Initialisation He
+        mat_randomize(layer->weights, sqrt(2.0 / inputs_count));
+    } else {
+        //Initialisation de Glorot
+        mat_randomize(layer->weights, sqrt(1.0 / inputs_count));
+    }
+    
     return layer;
 }
 
