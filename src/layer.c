@@ -44,8 +44,14 @@ void layer_forward(Layer *layer, Matrix *input){
     mat_mult(layer->pre_activation, layer->weights, input);
     mat_add(layer->pre_activation, layer->pre_activation, layer->bias);
 
-    //output = activation(pre_activation)
-    mat_apply(layer->output, layer->pre_activation, layer->activation);
+    
+    if (layer->activation == NULL){
+        //Si layer = null alors c'est qu'on utilise softmax
+        mat_softmax(layer->output, layer->pre_activation);
+    } else {
+        //output = activation(pre_activation)
+        mat_apply(layer->output, layer->pre_activation, layer->activation);
+    }
 }
 
 Matrix *layer_backward(Layer *layer, Matrix *input, Matrix *delta, double learning_rate){

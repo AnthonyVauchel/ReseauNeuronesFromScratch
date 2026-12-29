@@ -46,5 +46,32 @@ int main(){
     mat_free(errors);
     layer_free(n);
 
+    //Softmax forward
+    Layer *s = layer_create(2, 3, NULL, NULL);
+
+    //Poids
+    mat_set(s->weights, 0, 0, 1);
+    mat_set(s->weights, 0, 1, 0);
+    mat_set(s->weights, 1, 0, 1);
+    mat_set(s->weights, 1, 1, 1);
+    mat_set(s->weights, 2, 0, 1);
+    mat_set(s->weights, 2, 1, 2);
+
+    Matrix *xs = mat_create(2, 1);
+    mat_set(xs, 0, 0, 1);
+    mat_set(xs, 1, 0, 1);
+
+    printf("Forward softmax\n");
+    layer_forward(s, xs);
+    mat_print(s->pre_activation);
+    mat_print(s->output);
+
+    //La somme des sorties doit faire 1
+    double sum = mat_get(s->output, 0, 0) + mat_get(s->output, 1, 0) + mat_get(s->output, 2, 0);
+    printf("Somme : %f\n", sum);
+
+    mat_free(xs);
+    layer_free(s);
+
     return 0;
 }
